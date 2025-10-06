@@ -1,5 +1,4 @@
 const fs = require("fs");
-const path = require("path");
 const { Upload } = require("@aws-sdk/lib-storage");
 const s3 = require("./s3client");
 require("dotenv").config();

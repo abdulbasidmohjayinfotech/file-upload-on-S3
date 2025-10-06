@@ -18,7 +18,7 @@ const upload = multer({ dest: "uploads/" }); // temp folder
 
 // Route: health check
 app.get("/", (req, res) => {
-  res.send("S3 Upload Server is running 🚀");
+  res.send("S3 Upload Server is running....");
 });
 
 // Route: upload file
@@ -34,7 +34,7 @@ app.post("/upload", upload.single("file"), async (req, res) => {
     fs.unlinkSync(localPath);
 
     res.json({
-      message: "✅ File uploaded successfully!",
+      message: "File uploaded successfully!",
       s3Key: fileName,
       s3Bucket: process.env.S3_BUCKET,
       s3Response: result
@@ -70,7 +70,7 @@ app.get("/files", async (req, res) => {
   }
 });
 
-// Route: Get presigned URL for download
+
 app.get("/file-url/:key", async (req, res) => {
   try {
     const key = decodeURIComponent(req.params.key);
